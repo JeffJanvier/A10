@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cookie Demo</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+        #cookieBox {
+            margin-top: 20px;
+            padding: 10px;
+            background: #f3f3f3;
+            border-radius: 6px;
+            width: 250px;
+        }
+        button {
+            padding: 8px 12px;
+            background: black;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Cookie Demo</h1>
+
+<button onclick="setMyCookie()">Set Cookie</button>
+
+<div id="cookieBox">
+    <h3>Saved Cookie:</h3>
+    <p id="cookieValue">None yet</p>
+</div>
+
+<script>
+    // Function to set the cookie
+    function setMyCookie() {
+        document.cookie = "myCookie=HelloWorld; expires=Fri, 31 Dec 9999 23:59:59 GMT; path=/";
+        alert("Cookie has been set! Reload the page to see it.");
+    }
+
+    // Function to read cookies
+    function getCookie(name) {
+        let decoded = decodeURIComponent(document.cookie);
+        let cookies = decoded.split(";");
+
+        for (let c of cookies) {
+            c = c.trim();
+            if (c.indexOf(name + "=") === 0) {
+                return c.substring(name.length + 1);
+            }
+        }
+        return "";
+    }
+
+    // Show cookie on page load
+    window.onload = function() {
+        let value = getCookie("myCookie");
+        document.getElementById("cookieValue").textContent = value || "None yet";
+    };
+</script>
+
+</body>
+</html>
